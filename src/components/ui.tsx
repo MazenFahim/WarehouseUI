@@ -552,8 +552,8 @@ export function Dialog({
   return (
     <div className="fixed inset-0 z-50 grid place-items-center p-4">
       <div className="absolute inset-0 bg-brand-deep/40 backdrop-blur-[2px] animate-fade" onClick={onClose} />
-      <div role="dialog" aria-modal="true" aria-label={title} className={cx('relative w-full bg-white rounded-xl shadow-2xl border border-line/60 animate-pop', maxW)}>
-        <div className="flex gap-3 p-6 pb-4">
+      <div role="dialog" aria-modal="true" aria-label={title} className={cx('relative w-full max-h-[calc(100dvh-2rem)] flex flex-col overflow-hidden bg-white rounded-xl shadow-2xl border border-line/60 animate-pop', maxW)}>
+        <div className="flex shrink-0 gap-3 p-6 pb-4">
           {I && (
             <span className={cx('grid place-items-center size-10 rounded-full shrink-0', tone === 'danger' ? 'bg-err-bg text-err' : 'bg-brand-selected text-brand')}>
               <I size={18} strokeWidth={1.75} />
@@ -567,8 +567,8 @@ export function Dialog({
             <X {...ICON} />
           </button>
         </div>
-        {children && <div className="px-6 pb-4">{children}</div>}
-        {footer && <div className="flex justify-end gap-2 px-6 py-4 bg-subtle/70 border-t border-thead rounded-b-xl">{footer}</div>}
+        {children && <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 pb-4 menu-scroll">{children}</div>}
+        {footer && <div className="flex shrink-0 justify-end gap-2 px-6 py-4 bg-subtle/70 border-t border-thead rounded-b-xl">{footer}</div>}
       </div>
     </div>
   )
