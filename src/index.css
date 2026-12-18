@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap');
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Inter:Medium';
+  src: url('https://static.figma.com/font/Inter_1') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: 'Inter:Regular';
+  src: url('https://static.figma.com/font/Inter_1') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+}
+
+@theme {
+  --font-sans: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Lexend', ui-sans-serif, system-ui, sans-serif;
+
+  /* Surfaces */
+  --color-page: #f4f5f4;
+  --color-surface: #ffffff;
+  --color-subtle: #f3f4f1;
+  --color-thead: #e1e3de;
+  --color-line: #c6c7c2;
+  --color-field: #828c6f;
+  --color-tint: #eff1ed;
+
+  /* Brand */
+  --color-brand: #2a5d34;
+  --color-brand-hover: #346147;
+  --color-brand-active: #4e715c;
+  --color-brand-selected: #e5ece7;
+  --color-brand-deep: #183e2c;
+  --color-sand: #d9c3a6;
+  --color-sand-chip: #e3cdbd;
+
+  /* Text */
+  --color-ink: #252925;
+  --color-muted: #6b7166;
+
+  /* Status */
+  --color-ok: #2e7d32;
+  --color-ok-bg: #e8efe7;
+  --color-warn: #7a5a43;
+  --color-warn-line: #b0772d;
+  --color-warn-bg: #f3e9dd;
+  --color-err: #a70c0c;
+  --color-err-bg: #efe7e9;
+  --color-info: #2f5fa8;
+  --color-info-line: #4185e5;
+  --color-info-bg: #e0ecfa;
+
+  --animate-pop: pop 140ms ease-out;
+  --animate-fade: fade 160ms ease-out;
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+  ::selection {
+    background: var(--color-sand);
+  }
+}
+
+@layer components {
+  .sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  .sidebar-shell:hover .sidebar-scroll {
+    scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 24px;
+  }
+
+  .sidebar-shell:hover .sidebar-scroll::-webkit-scrollbar-thumb {
+    background: rgb(255 255 255 / 0.18);
+  }
+
+  .sidebar-scroll,
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    transition: scrollbar-color 200ms ease, background-color 200ms ease;
+  }
+
+  .menu-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(107 113 102 / 0.45) transparent;
+  }
+
+  .menu-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .menu-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .menu-scroll::-webkit-scrollbar-thumb {
+    background-color: rgb(107 113 102 / 0.4);
+    border-radius: 9999px;
+  }
+
+  .menu-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(107 113 102 / 0.65);
+  }
+}

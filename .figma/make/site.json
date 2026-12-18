@@ -1,0 +1,10 @@
+{
+  "description": "A role-based warehouse and inventory operations portal for RMO staff, with secure sign-in, account recovery, and administrator tools for managing users and access.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
