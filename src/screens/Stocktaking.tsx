@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { CheckCircle2, ClipboardCheck, Save, Send, XCircle } from 'lucide-react'
+import { CheckCircle2, Save, Send, XCircle } from 'lucide-react'
 import { AlertBanner, Button, Card, CardHeader, CellInput, Chip, Dialog, Field, PageHeader, RadioGroup, StatusChip, cx } from '../components/ui'
 import { Meta, TD, TH, Table } from '../components/DataTable'
 import { COUNT_ITEMS, itemsForStocktake, nowTime, type Stocktake } from '../lib/ops'
 import { matchesType, type TypeFilter } from '../lib/inventory'
-import { navigate, type Route } from '../lib/router'
+import { navigate } from '../lib/router'
 import { useStore } from '../lib/store'
 
 const SCOPE_OPTIONS: { value: TypeFilter; label: string }[] = [
@@ -13,11 +13,11 @@ const SCOPE_OPTIONS: { value: TypeFilter; label: string }[] = [
   { value: 'final', label: 'Final Products only' },
 ]
 
-export function Stocktaking({ route }: { route: Route }) {
+export function Stocktaking() {
   const { activeRole } = useStore()
   const canReview = activeRole === 'Warehouse Manager'
-  if (route.query.get('view') === 'review' && canReview) return <Review />
-  return <Count canReview={canReview} />
+  if (canReview) return <Review />
+  return <Count />
 }
 
 function scopeLabel(scope: Stocktake['scope']) {
@@ -49,7 +49,7 @@ function Header({ counted, stocktake }: { counted: number; stocktake: Stocktake 
   )
 }
 
-function Count({ canReview }: { canReview: boolean }) {
+function Count() {
   const { stocktake, setStocktake, toast } = useStore()
   const [counts, setCounts] = useState(stocktake.counts)
   const [scope, setScope] = useState<TypeFilter>(stocktake.scope ?? 'all')
@@ -66,7 +66,6 @@ function Count({ canReview }: { canReview: boolean }) {
     if (missing.length) return
     setStocktake({ ...stocktake, counts, status: 'Submitted', submittedAt: `Today ${nowTime()}`, rejectedNote: undefined })
     toast({ tone: 'success', title: 'Counts submitted', message: `${stocktake.id} sent to the Warehouse Manager for review.` })
-    if (canReview) navigate('/stocktaking?view=review')
   }
 
   return (
@@ -75,13 +74,6 @@ function Count({ canReview }: { canReview: boolean }) {
         breadcrumb={[{ label: 'Audit & Reports' }, { label: 'Stocktaking' }]}
         title="Stocktaking"
         description="Count what is on each shelf and type the number. Recorded quantities are hidden during the count, so they don’t influence it."
-        actions={
-          canReview && stocktake.status !== 'Counting' ? (
-            <Button variant="secondary" icon={ClipboardCheck} onClick={() => navigate('/stocktaking?view=review')}>
-              {stocktake.status === 'Approved' ? 'View approved correction' : 'Review differences'}
-            </Button>
-          ) : undefined
-        }
       />
       <Header counted={counted} stocktake={stocktake} />
 
@@ -172,11 +164,11 @@ function Review() {
         {header}
         <AlertBanner
           variant="info"
-          title="Count still in progress"
-          message={`${stocktake.id} hasn’t been submitted yet (${sessionItems.filter((i) => /^\d+$/.test(stocktake.counts[i.code] ?? '')).length} of ${sessionItems.length} items counted). Review opens once the counts are submitted.`}
+          title={stocktake.rejectedNote ? 'Waiting for recount' : 'Count still in progress'}
+          message={`${stocktake.id} hasn’t been submitted yet (${sessionItems.filter((i) => /^\d+$/.test(stocktake.counts[i.code] ?? '')).length} of ${sessionItems.length} items counted). Review opens once the Warehouse Worker submits the counts.${stocktake.rejectedNote ? ` Last rejection note: “${stocktake.rejectedNote}”` : ''}`}
           action={
-            <Button size="sm" variant="secondary" onClick={() => navigate('/stocktaking')}>
-              Open count
+            <Button size="sm" variant="secondary" onClick={() => navigate('/workspace')}>
+              Back to Home
             </Button>
           }
         />
@@ -321,7 +313,7 @@ function Review() {
                 setStocktake({ ...stocktake, status: 'Counting', rejectedNote: reason.trim() })
                 setRejecting(false)
                 toast({ tone: 'info', title: 'Count sent back for recount', message: stocktake.id })
-                navigate('/stocktaking')
+                navigate('/stocktaking?view=review')
               }}
             >
               Reject count

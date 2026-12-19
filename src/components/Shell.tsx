@@ -352,7 +352,7 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
   useEffect(() => setMobileNav(false), [path])
   return (
     <div className="max-w-[1440px] min-h-screen mx-auto bg-page flex shadow-[0_0_0_1px_#E1E3DE]">
-      <div className="hidden lg:block sticky top-0 h-screen">
+      <div className="hidden lg:block sticky top-0 h-screen z-40">
         <Sidebar path={path} collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed((value) => !value)} />
       </div>
       <div className={cx('flex flex-1 min-w-0 flex-col', sidebarCollapsed ? '[--alerts-content-offset:136px]' : '[--alerts-content-offset:320px]')}>

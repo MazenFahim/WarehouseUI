@@ -71,7 +71,7 @@ function Router() {
   else if (path === '/returns') page = <Returns key={route.query.toString()} route={route} />
   else if (path === '/orders') page = <NewOrder />
   else if (path === '/picking') page = <Fulfillment key={route.query.toString()} route={route} />
-  else if (path === '/stocktaking') page = <Stocktaking key={route.query.toString()} route={route} />
+  else if (path === '/stocktaking') page = <Stocktaking key={route.query.toString()} />
   else if (path === '/catalog/final') page = <FinalCatalog key={route.query.toString()} route={route} />
   else if (path === '/admin/users') page = <ManageUsers />
   else if (path === '/admin/design-system') page = <DesignSystem />
