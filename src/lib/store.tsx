@@ -24,15 +24,15 @@ export const DEMO_PASSWORD = 'Rmo@2024'
 
 const SEED_USERS: User[] = [
   { id: 'u1', name: 'Mazen Ashraf', email: 'mazen.ashraf@rmo.eg', role: 'Warehouse Manager', status: 'Active', lastLogin: '2025-05-14T08:12:00', password: DEMO_PASSWORD, createdAt: '2024-02-01' },
-  { id: 'u2', name: 'Omar Hassan', email: 'omar.hassan@rmo.eg', role: 'Warehouse Worker', status: 'Active', lastLogin: '2025-05-14T07:41:00', password: DEMO_PASSWORD, createdAt: '2024-02-03' },
-  { id: 'u3', name: 'Nour El-Sayed', email: 'nour.elsayed@rmo.eg', role: 'Sales Representative', status: 'Active', lastLogin: '2025-05-13T16:05:00', password: DEMO_PASSWORD, createdAt: '2024-03-11' },
-  { id: 'u9', name: 'Laila Mostafa', email: 'laila.mostafa@rmo.eg', role: 'Procurement Officer', status: 'Active', lastLogin: '2025-05-13T14:10:00', password: DEMO_PASSWORD, createdAt: '2024-05-22' },
-  { id: 'u10', name: 'Tarek Mansour', email: 'tarek.mansour@rmo.eg', role: 'Manufacturing Representative', status: 'Active', lastLogin: '2025-05-13T13:35:00', password: DEMO_PASSWORD, createdAt: '2024-05-24' },
-  { id: 'u4', name: 'Karim Fathy', email: 'karim.fathy@rmo.eg', role: 'Finance Officer', status: 'Active', lastLogin: '2025-05-13T11:20:00', password: DEMO_PASSWORD, createdAt: '2024-03-18' },
-  { id: 'u5', name: 'Salma Adel', email: 'salma.adel@rmo.eg', role: 'Customer Service Agent', status: 'Active', lastLogin: '2025-05-12T14:47:00', password: DEMO_PASSWORD, createdAt: '2024-04-02' },
-  { id: 'u6', name: 'Youssef Mahmoud', email: 'youssef.mahmoud@rmo.eg', role: 'Logistics Coordinator', status: 'Active', lastLogin: '2025-05-14T06:58:00', password: DEMO_PASSWORD, createdAt: '2024-04-09' },
-  { id: 'u7', name: 'Hana Ibrahim', email: 'hana.ibrahim@rmo.eg', role: 'System Administrator', status: 'Active', lastLogin: '2025-05-14T09:02:00', password: DEMO_PASSWORD, createdAt: '2024-01-15' },
-  { id: 'u8', name: 'Tarek Samir', email: 'tarek.samir@rmo.eg', role: 'Warehouse Worker', status: 'Suspended', lastLogin: '2025-03-28T15:30:00', password: DEMO_PASSWORD, createdAt: '2024-05-20' },
+  { id: 'u2', name: 'Omar Mohamed', email: 'omar.mohamed@rmo.eg', role: 'Warehouse Worker', status: 'Active', lastLogin: '2025-05-14T07:41:00', password: DEMO_PASSWORD, createdAt: '2024-02-03' },
+  { id: 'u3', name: 'Nada Nabil', email: 'nada.nabil@rmo.eg', role: 'Sales Representative', status: 'Active', lastLogin: '2025-05-13T16:05:00', password: DEMO_PASSWORD, createdAt: '2024-03-11' },
+  { id: 'u9', name: 'Sara Mahmoud', email: 'sara.mahmoud@rmo.eg', role: 'Procurement Officer', status: 'Active', lastLogin: '2025-05-13T14:10:00', password: DEMO_PASSWORD, createdAt: '2024-05-22' },
+  { id: 'u10', name: 'Seif Ahmed', email: 'seif.ahmed@rmo.eg', role: 'Manufacturing Representative', status: 'Active', lastLogin: '2025-05-13T13:35:00', password: DEMO_PASSWORD, createdAt: '2024-05-24' },
+  { id: 'u4', name: 'Basant Saed', email: 'basant.saed@rmo.eg', role: 'Finance Officer', status: 'Active', lastLogin: '2025-05-13T11:20:00', password: DEMO_PASSWORD, createdAt: '2024-03-18' },
+  { id: 'u5', name: 'Yasmeen Nasreddin', email: 'yasmeen.nasreddin@rmo.eg', role: 'Customer Service Agent', status: 'Active', lastLogin: '2025-05-12T14:47:00', password: DEMO_PASSWORD, createdAt: '2024-04-02' },
+  { id: 'u6', name: 'Sama Sameh', email: 'sama.sameh@rmo.eg', role: 'Logistics Coordinator', status: 'Active', lastLogin: '2025-05-14T06:58:00', password: DEMO_PASSWORD, createdAt: '2024-04-09' },
+  { id: 'u7', name: 'Shaimaa Mahmoud', email: 'shaimaa.mahmoud@rmo.eg', role: 'System Administrator', status: 'Active', lastLogin: '2025-05-14T09:02:00', password: DEMO_PASSWORD, createdAt: '2024-01-15' },
+  { id: 'u8', name: 'Fatma Abdullah', email: 'fatma.abdullah@rmo.eg', role: 'Warehouse Worker', status: 'Suspended', lastLogin: '2025-03-28T15:30:00', password: DEMO_PASSWORD, createdAt: '2024-05-20' },
 ]
 
 const SEED_NOTIFICATIONS: Notification[] = [
@@ -42,7 +42,7 @@ const SEED_NOTIFICATIONS: Notification[] = [
   { id: 'n4', title: 'Dispatch confirmed', body: 'Shipment SH-3390 to Cairo Festival City left dock 2.', time: 'Yesterday', unread: false, tone: 'success' },
 ]
 
-const USERS_KEY = 'rmo.users.v1'
+const USERS_KEY = 'rmo.users.v2'
 const SESSION_KEY = 'rmo.session.v1'
 const OPS_KEY = 'rmo.operations.v1'
 

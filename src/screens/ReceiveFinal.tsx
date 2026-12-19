@@ -11,8 +11,8 @@ type Qty = { arrived: string }
 
 type Batch = { product: string; rep: string; doc: string; qc: 'Pass' | 'Fail'; qcNote?: string; declared: number; qty: Qty }
 const BATCHES: Record<string, Batch> = {
-  'BATCH-2026-089': { product: 'PRD-2001', rep: 'Tarek Mansour (MFG-017)', doc: 'QC-PASS-2026-089.pdf', qc: 'Pass', declared: 50, qty: { arrived: '50' } },
-  'BATCH-2026-091': { product: 'PRD-2003', rep: 'Tarek Mansour (MFG-017)', doc: 'QC-FAIL-2026-091.pdf', qc: 'Fail', qcNote: 'stitching defects', declared: 40, qty: { arrived: '40' } },
+  'BATCH-2026-089': { product: 'PRD-2001', rep: 'Seif Ahmed (MFG-017)', doc: 'QC-PASS-2026-089.pdf', qc: 'Pass', declared: 50, qty: { arrived: '50' } },
+  'BATCH-2026-091': { product: 'PRD-2003', rep: 'Seif Ahmed (MFG-017)', doc: 'QC-FAIL-2026-091.pdf', qc: 'Fail', qcNote: 'stitching defects', declared: 40, qty: { arrived: '40' } },
 }
 
 const PO = { number: 'PO-2026-0510', supplier: 'Alpine Gear Gearworks', date: '28 Oct 2026', lot: 'LOT-AG-2026-89', doc: 'INV-AG-9941.pdf', product: 'PRD-2002', ordered: 60 }

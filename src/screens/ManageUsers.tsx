@@ -146,7 +146,7 @@ export function ManageUsers() {
   const preview = (kind: 'duplicate' | 'weak' | 'missing') => {
     const v =
       kind === 'duplicate'
-        ? { name: 'Omar Hassan', email: 'omar.hassan@rmo.eg', password: 'Welcome#2025', role: 'Warehouse Worker' as Role }
+        ? { name: 'Omar Mohamed', email: 'omar.mohamed@rmo.eg', password: 'Welcome#2025', role: 'Warehouse Worker' as Role }
         : kind === 'weak'
           ? { name: 'Laila Mostafa', email: 'laila.mostafa@rmo.eg', password: 'laila123', role: 'Sales Representative' as Role }
           : { name: '', email: '', password: '', role: '' as const }

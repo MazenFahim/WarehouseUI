@@ -74,7 +74,7 @@ export function Login({ route }: { route: Route }) {
       setPassword('wrongpass')
       setFieldErr({ email: ' ', password: ' ' })
     } else if (k === 'suspended') {
-      setEmail('tarek.samir@rmo.eg')
+      setEmail('fatma.abdullah@rmo.eg')
       setPassword(DEMO_PASSWORD)
       setFieldErr({})
     } else {
